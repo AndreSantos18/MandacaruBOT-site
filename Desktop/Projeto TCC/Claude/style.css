@@ -1,0 +1,200 @@
+/* =========================================================
+   MandacaruBOT | style.css
+   Organização: 1 Tokens · 2 Base · 3 Cabeçalho · 4 Hero ·
+   5 Notícias · 6 Redes · 7 Rodapé · 8 Telas maiores
+   ========================================================= */
+
+/* ---------- 1. Tokens (edite aqui para mudar o visual todo) ---------- */
+:root {
+  --azul: #4AA1DE;
+  --sol: #FFBA35;
+  --verde: #31b804;
+  --noite: #0C2340;
+  --ceu: #EAF4FB;
+  --branco: #fff;
+
+  --fonte-titulo: "League Spartan", system-ui, sans-serif;
+  --fonte-texto: "Montserrat", system-ui, sans-serif;
+
+  --raio: 14px;
+  --espaco: clamp(3rem, 8vw, 5.5rem);
+
+  /* Trilhas de placa de circuito (PCB), usadas como textura */
+  --pcb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='2'%3E%3Cpath d='M0 40h60l30 30h70M120 0v50l30 30h90M0 160h50l40-40h40v60l30 30h80M200 240v-50l-30-30'/%3E%3Ccircle cx='160' cy='70' r='5'/%3E%3Ccircle cx='130' cy='120' r='5'/%3E%3Ccircle cx='170' cy='190' r='5'/%3E%3C/svg%3E");
+
+  /* Serrilhado de xilogravura (triângulos) */
+  --serra-noite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 12 12 0 24 12z' fill='%230C2340'/%3E%3C/svg%3E");
+  --serra-ceu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 12 12 0 24 12z' fill='%23EAF4FB'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  line-height: 1.65;
+  color: var(--noite);
+  background: var(--ceu);
+}
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.1; margin: 0; }
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.conteudo { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+.icone { width: 1.4rem; height: 1.4rem; flex: none; }
+
+.pular {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--sol); padding: .6rem 1rem; border-radius: 8px; font-weight: 600;
+}
+.pular:focus { top: 1rem; }
+
+:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
+
+.botao {
+  display: inline-block; padding: .9rem 1.6rem; border-radius: 999px;
+  font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.05rem;
+  text-decoration: none; border: 3px solid var(--noite);
+  transition: transform .15s, box-shadow .15s;
+}
+.botao--sol { background: var(--sol); color: var(--noite); box-shadow: 4px 4px 0 var(--noite); }
+.botao--sol:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--noite); }
+.botao--contorno { background: transparent; color: var(--noite); }
+.botao--contorno:hover { background: var(--noite); color: var(--branco); }
+
+.secao { padding-block: var(--espaco); }
+.secao__cab { margin-bottom: 2rem; }
+.secao__cab h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800; }
+.secao__cab p { margin-top: .5rem; max-width: 40ch; }
+
+/* Faixa serrilhada que separa as seções */
+.serra { height: 12px; background-repeat: repeat-x; }
+.serra--claro { background-image: var(--serra-ceu); }
+.serra--escuro { background-image: var(--serra-noite); }
+
+/* ---------- 3. Cabeçalho ---------- */
+.topo { position: sticky; top: 0; z-index: 50; background: var(--noite); color: var(--branco); border-bottom: 4px solid var(--sol); }
+.topo__barra { display: flex; align-items: center; gap: .75rem; min-height: 4rem; flex-wrap: wrap; }
+
+.logo { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.3rem; margin-right: auto; }
+.logo b { color: var(--sol); font-weight: 800; }
+.logo__icone { color: var(--verde); width: 1.7rem; height: 1.7rem; }
+
+.sociais { display: flex; gap: .4rem; }
+.sociais a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; transition: background .15s, color .15s; }
+.sociais a:hover { background: var(--sol); color: var(--noite); }
+.sociais--topo { display: none; }
+
+/* Menu hambúrguer sem JavaScript */
+.menu__chave { position: absolute; opacity: 0; width: 2.5rem; height: 2.5rem; right: 0; cursor: pointer; z-index: 2; }
+.menu__botao { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; }
+.menu__botao span, .menu__botao span::before, .menu__botao span::after {
+  content: ""; display: block; width: 1.5rem; height: 3px; background: var(--branco); border-radius: 2px; transition: transform .2s, background .2s;
+}
+.menu__botao span { position: relative; }
+.menu__botao span::before { position: absolute; top: -7px; }
+.menu__botao span::after { position: absolute; top: 7px; }
+.menu__chave:checked ~ .menu__botao span { background: transparent; }
+.menu__chave:checked ~ .menu__botao span::before { transform: translateY(7px) rotate(45deg); }
+.menu__chave:checked ~ .menu__botao span::after { transform: translateY(-7px) rotate(-45deg); }
+.menu__chave:focus-visible ~ .menu__botao { outline: 3px solid var(--sol); border-radius: 8px; }
+
+.menu { display: none; width: 100%; padding-bottom: 1rem; }
+.menu__chave:checked ~ .menu { display: block; }
+.menu a { display: block; padding: .7rem 0; text-decoration: none; font-weight: 600; border-top: 1px solid rgb(255 255 255 / .15); }
+.menu a:hover { color: var(--sol); }
+
+/* ---------- 4. Hero ---------- */
+.hero { background: var(--azul) var(--pcb); }
+.hero__grade { display: grid; gap: 2rem; padding-block: var(--espaco) 2rem; align-items: center; }
+.hero h1 { font-size: clamp(2.4rem, 9vw, 4.4rem); font-weight: 800; letter-spacing: -.01em; }
+.hero__texto p { margin-top: 1.2rem; max-width: 52ch; font-weight: 500; font-size: 1.05rem; }
+.hero__acoes { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.hero__arte { width: min(100%, 24rem); margin-inline: auto; height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pad { animation: pulso 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .pad:nth-child(2) { animation-delay: .8s; }
+  .pad:nth-child(3) { animation-delay: 1.6s; }
+}
+@keyframes pulso { 50% { transform: scale(1.5); } }
+
+/* ---------- 5. Notícias ---------- */
+.grade-noticias { display: grid; gap: 1.5rem; }
+
+.card { display: flex; flex-direction: column; background: var(--branco); border: 3px solid var(--noite); border-radius: var(--raio); overflow: hidden; box-shadow: 6px 6px 0 var(--noite); }
+.card__midia { position: relative; aspect-ratio: 16 / 9; }
+.card__midia img { width: 100%; height: 100%; object-fit: cover; }
+/* Textura de talho (xilogravura) enquanto não há foto */
+.card__midia--azul { background: repeating-linear-gradient(135deg, rgb(12 35 64 / .22) 0 3px, transparent 3px 14px), var(--azul); }
+.card__midia--sol { background: repeating-linear-gradient(135deg, rgb(12 35 64 / .22) 0 3px, transparent 3px 14px), var(--sol); }
+.card__midia--verde { background: repeating-linear-gradient(135deg, rgb(12 35 64 / .25) 0 3px, transparent 3px 14px), var(--verde); }
+.card__midia time { position: absolute; left: .8rem; bottom: .8rem; background: var(--noite); color: var(--branco); font-size: .85rem; font-weight: 600; padding: .25rem .7rem; border-radius: 999px; }
+
+.card__corpo { display: flex; flex-direction: column; gap: .6rem; padding: 1.2rem 1.3rem 1.4rem; flex: 1; }
+.card__tag { align-self: flex-start; background: var(--ceu); border: 2px solid var(--noite); border-radius: 6px; padding: .1rem .6rem; font-size: .85rem; font-weight: 600; }
+.card h3 { font-size: 1.35rem; font-weight: 800; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; text-decoration-color: var(--verde); text-decoration-thickness: 3px; }
+.card__link { margin-top: auto; padding-top: .4rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--sol); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.card--destaque h3 { font-size: 1.6rem; }
+
+/* ---------- 6. Conecte-se ---------- */
+.conecte { background: var(--noite) var(--pcb); color: var(--branco); }
+.conecte .secao__cab p { color: rgb(255 255 255 / .85); }
+
+.grade-redes { display: grid; gap: 1.2rem; }
+.rede { display: flex; flex-direction: column; gap: .6rem; padding: 1.6rem; border: 3px solid var(--branco); border-radius: var(--raio); text-decoration: none; color: var(--noite); transition: transform .15s; }
+.rede:hover { transform: translateY(-6px); }
+.rede--azul { background: var(--azul); }
+.rede--sol { background: var(--sol); }
+.rede--verde { background: var(--verde); }
+.rede--noite { background: var(--branco); }
+.rede__icone { width: 2.6rem; height: 2.6rem; }
+.rede h3 { font-size: 1.6rem; font-weight: 800; }
+.rede p { font-weight: 500; }
+.rede__perfil { margin-top: auto; padding-top: .6rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- 7. Rodapé ---------- */
+.rodape { background: var(--noite); color: var(--branco); }
+.rodape__grade { display: grid; gap: 2rem; padding-block: 3rem 2rem; }
+.rodape__titulo { font-size: 1.15rem; font-weight: 800; margin-bottom: .8rem; font-family: var(--fonte-titulo); }
+.rodape__texto { margin-top: .8rem; max-width: 32ch; color: rgb(255 255 255 / .85); }
+.rodape li + li { margin-top: .4rem; }
+.rodape a:not(.logo):hover { color: var(--sol); }
+.rodape .sociais { margin-top: 1rem; }
+.rodape .sociais a { border: 2px solid rgb(255 255 255 / .35); }
+.rodape__creditos { padding-block: 1.2rem 2rem; border-top: 1px solid rgb(255 255 255 / .15); font-size: .9rem; color: rgb(255 255 255 / .75); }
+
+/* ---------- 8. Telas maiores ---------- */
+@media (min-width: 420px) {
+  .sociais--topo { display: flex; }
+}
+
+@media (min-width: 640px) {
+  .grade-noticias { grid-template-columns: repeat(2, 1fr); }
+  .card--destaque { grid-column: 1 / -1; }
+  .grade-redes { grid-template-columns: repeat(2, 1fr); }
+  .rodape__grade { grid-template-columns: 1.4fr 1fr 1.4fr; }
+}
+
+@media (min-width: 900px) {
+  .topo__barra { flex-wrap: nowrap; gap: 1.5rem; }
+  .menu__chave, .menu__botao { display: none; }
+  .logo { margin-right: 0; }
+  .menu { display: block; width: auto; padding: 0; margin-left: auto; order: 1; }
+  .menu ul { display: flex; gap: 1.8rem; }
+  .menu a { border: 0; padding: .3rem 0; }
+  .sociais--topo { order: 2; }
+
+  .hero__grade { grid-template-columns: 1.15fr .85fr; }
+
+  .grade-noticias { grid-template-columns: repeat(3, 1fr); }
+  .card--destaque { grid-column: span 2; flex-direction: row; }
+  .card--destaque .card__midia { aspect-ratio: auto; flex: 1; min-height: 100%; }
+  .card--destaque .card__corpo { flex: 1; justify-content: center; }
+  .grade-redes { grid-template-columns: repeat(4, 1fr); }
+}

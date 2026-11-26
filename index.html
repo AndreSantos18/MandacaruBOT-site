@@ -1,3 +1,7 @@
+<?php
+include "./php/utils/is_cooked.inc";
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 
@@ -34,7 +38,9 @@
       <div class="sociais sociais--topo">
         <a href="https://instagram.com/" aria-label="Instagram do MandacaruBOT"><svg class="icone"><use href="#i-instagram"/></svg></a>
         <a href="https://youtube.com/" aria-label="YouTube do MandacaruBOT"><svg class="icone"><use href="#i-youtube"/></svg></a>
-        <a href="https://github.com/" aria-label="GitHub do MandacaruBOT"><svg class="icone"><use href="#i-github"/></svg></a>
+        <a href="https://github.com" aria-label="GitHub do MandacaruBOT"><svg class="icone"><use href="#i-github"/></svg></a>
+         <a href="./html/login.html" aria-label="login">Login></a>
+         <a href="./html/register.html" aria-label="register">Registrar-se></a>
       </div>
 
       <input type="checkbox" id="menu" class="menu__chave" aria-label="Abrir menu">

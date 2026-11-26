@@ -1,0 +1,46 @@
+<?php
+class KSQL {
+  public static function connect($host, $user, $passwd, $database) {
+    $connection = mysqli_connect($host, $user, $passwd, $database);
+    return $connection;
+  }
+
+  public static function get_rows($connection, $table) {
+    $response = mysqli_query($connection,"SELECT * FROM $table;");
+    $tb_rows = mysqli_num_rows($response);
+    return $tb_rows;
+  }
+
+  public static function affected_rows($connection) {
+    return mysqli_affected_rows($connection);
+  }
+
+  public static function insert_into($connection, $table, $camps, $values) {
+    $sql = "INSERT INTO $table $camps VALUES ($values);";
+    $response = mysqli_query($connection, $sql);
+
+    if(KSQL::affected_rows($connection) == 1) {
+      return true;
+    }
+    else {
+      return false;
+    }
+  }
+
+  public static function select_from($connection, $table, $comparision) {
+    $sql = "SELECT * FROM $table WHERE $comparision";
+    $response = mysqli_query($connection, $sql);
+
+    if(KSQL::affected_rows($connection) >= 1) {
+      return true;
+    }
+    else {
+      return false;
+    }
+  }
+
+  public static function close($connection) {
+    mysqli_close($connection);
+  }
+}
+?>

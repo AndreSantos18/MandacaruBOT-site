@@ -8,9 +8,11 @@
 <body>
 
 <?php
-include "./utils/ksql.inc";
-include "./utils/user.inc";
-include "./utils/cookie_cooker.inc";
+session_start();
+
+include "../utils/ksql.inc";
+include "../utils/user.inc";
+include "../utils/session/session_man.inc";
 
 $database = "mandacaru_bot_website_db";
 $table    = "users_tb";
@@ -21,13 +23,13 @@ $password = $_POST["f_password"];
 
 if(KSQL::select_from($connection, $table, "email='$email' AND passwd='$password'") == true) {
   /* echo "Logado com sucesso como $username"; */
-  CookieCooker::cookiefy("numLogin", 100000, 900000);
-  $num = CookieCooker::$cnumb;
-  header("Location:../index.html?num1=$num");
+  SessionMan::create_session("numLogin", $email, 100000, 900000);
+  $num = SessionMan::$cnumb;
+  header("Location:../../index.html?num1=$num");
 }
 else {
   echo "ERRO ao tentar logar<br/>";
-  echo "<a href='../html/login.html'>Voltar para a tela de login</a>'";
+  echo "<a href='../../html/login.html'>Voltar para a tela de login</a>'";
 }
 
 KSQL::close($connection);

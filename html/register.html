@@ -1,7 +1,7 @@
 <?php
-include "../php/login.php";
-include "../php/utils/is_cooked.inc";
-include "../php/register.php";
+session_start();
+include "../php/pages/login.php";
+include "../php/utils/session/is_loged.inc";
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -17,7 +17,7 @@ include "../php/register.php";
   <header>
   </header>
   <main>
-    <form id="register_form" name="f_register" method="post" action="../php/register.php">
+    <form id="register_form" name="f_register" method="post" action="../php/pages/register.php">
 
       <label>Nome de usuário:</label><br />
       <input type="text" name="f_username" size="40" maxlength="50"><br /><br />

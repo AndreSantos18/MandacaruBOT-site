@@ -1,9 +1,9 @@
 <?php
-include "./utils/is_cooked.inc";
+include "../utils/session/is_loged.inc";
 
-include "./utils/ksql.inc";
-include "./utils/user.inc";
-include "./utils/cookie_cooker.inc";
+include "../utils/ksql.inc";
+include "../utils/user.inc";
+include "../utils/session/session_man.inc";
 
 $database = "mandacaru_bot_website_db";
 $table    = "users_tb";

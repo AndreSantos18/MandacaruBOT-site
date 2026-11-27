@@ -1,0 +1,38 @@
+<?php
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <title>Login - Mandacaru Bot</title>
+  <link rel="stylesheet" type="css" href="../css/style.css">
+  <link rel="stylesheet" type="css" href="../css/login_form.css">
+</head>
+
+<body>
+  <header>
+  </header>
+  <main>
+    <form id="publish_article" name="f_publishment" method="post" action="../php/publish.php">
+      <label>Título:</label><br />
+      <input type="text" name="f_title" size="40" maxlength="255"><br /><br />
+
+      <!-- <label>Imagem:</label><br />
+      <input type="text" name="f_abstract" size="40" maxlength="255"><br /><br /> -->
+
+      <label>Resumo:</label><br />
+      <textarea id="abstract" name="f_abstract" rows="5" cols="40" maxlength="255"
+        placeholder="Digite o resumo do artigo (máximo de 255 caracteres)"></textarea><br /><br />
+
+      <label>Texto:</label><br />
+      <textarea id="content" name="f_content" rows="5" cols="40"
+        placeholder="Digite o artigo aqui..."></textarea><br /><br />
+
+      <input type="submit" name="f_btn_publish" value="Publicar" />
+    </form>
+  </main>
+  <footer></footer>
+</body>
+
+</html>

@@ -19,14 +19,6 @@ define('DB_USER', 'mandacaru');
 define('DB_PASS', 'sua-senha-aqui');
 ```
 
-## Logo e ícone
-Arquivos em `img/`:
-- `LogoTipoWhite.png`: logo branca, no cabeçalho (fundo escuro)
-- `LogoTipoHorizontal.png`: logo horizontal, no rodapé
-- `LogoTipo.png`: logo colorida, nas telas de login e cadastro
-- `favicon.png` e `apple-touch-icon.png`: ícone da aba do navegador
-Para trocar, substitua o arquivo mantendo o nome. Se algum faltar, o site mostra o cacto em SVG com o nome.
-
 ## E-mail dos pedidos de visita
 Cada pedido enviado em `visita.php` é salvo no banco e avisado por e-mail para `contatomandacarubot@gmail.com`
 (biblioteca PHPMailer, em `includes/vendor/phpmailer/`). O botão "Responder" do e-mail já vai para o e-mail da escola.

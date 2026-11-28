@@ -10,6 +10,6 @@ else {
   echo "<br/>Erro desconhecido<br/>";
 }
 
-echo "<a href='../../index.html'>Voltar para a página inicial</a>"
+echo "<a href='../../index.php'>Voltar para a página inicial</a>"
 
 ?>

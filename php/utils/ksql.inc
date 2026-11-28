@@ -39,8 +39,17 @@ class KSQL {
     }
   }
 
+  public static function get_select_from_response($connection, $table, $args) {
+    $sql = "SELECT * FROM $table $args";
+    $response = mysqli_query($connection, $sql);
+
+    return $response;
+  }
+
   public static function close($connection) {
-    mysqli_close($connection);
+    if(isset($connection)) {
+      mysqli_close($connection);
+    }
   }
 }
 ?>

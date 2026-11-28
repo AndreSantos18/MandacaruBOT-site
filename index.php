@@ -1,5 +1,16 @@
 <?php
-include "./php/utils/session/is_loged.inc";
+include "./php/utils/session/session_man.inc";
+//include "./php/utils/session/is_loged.inc";
+include "./php/utils/ksql.inc";
+
+SessionMan::start();
+
+$database = "mandacaru_bot_website_db";
+$table = "articles_tb";
+$connection = KSQL::connect("localhost", "root", "", $database);
+
+$response = KSQL::get_select_from_response($connection, $table, "ORDER BY id DESC LIMIT 5");
+
 ?>
 
 <!DOCTYPE html>
@@ -40,8 +51,16 @@ include "./php/utils/session/is_loged.inc";
         <a href="https://youtube.com/" aria-label="YouTube do MandacaruBOT"><svg class="icone"><use href="#i-youtube"/></svg></a>
         <a href="https://github.com" aria-label="GitHub do MandacaruBOT"><svg class="icone"><use href="#i-github"/></svg></a>
          <a href="./html/login.html" aria-label="login">Login></a>
-         <a href="./html/register.html" aria-label="register">Registrar-se</a>
-         <a href="./html/publish.html" aria-label="register">Publicar</a>
+         <?php
+         if(SessionMan::exists()) {
+           echo "<a href='./html/register.html' aria-label='register'>Registrar</a>";
+           echo "<a href='./html/publish.html' aria-label='register'>Publicar</a>";
+           echo "<a href='./php/pages/logout.php' aria-label='logout'>Logout</a>";
+          }
+          else {
+            echo "<a href='./html/self_register.html' aria-label='self_register'>Registrar-se</a>";
+          }
+         ?>
       </div>
 
       <input type="checkbox" id="menu" class="menu__chave" aria-label="Abrir menu">
@@ -111,55 +130,33 @@ include "./php/utils/session/is_loged.inc";
 
         <div class="grade-noticias">
           <!-- Para usar foto: troque o conteúdo de .card__midia por <img src="img/foto.jpg" alt="..."> -->
-          <article class="card card--destaque">
-            <div class="card__midia card__midia--azul"><time datetime="2026-09-20">20 set 2026</time></div>
-            <div class="card__corpo">
-              <span class="card__tag">Competição</span>
-              <h3><a href="#">MandacaruBOT leva o robô seguidor de linha à etapa regional</a></h3>
-              <p>Depois de semanas de testes de sensores e ajustes no código, a equipe viajou para a etapa regional com dois robôs e muita vontade de aprender.</p>
+          <?php
+          if ($response && mysqli_num_rows($response) > 0) {
+            $first = true; // Para aplicar o estilo de destaque no primeiro card, se desejar
+            while ($article = mysqli_fetch_assoc($response)) {
+              $classeDestaque = $first ? "card card--destaque" : "card";
+              $first = false;
+
+              // Formata a data (opcional)
+              $dataArtigo = date("d M Y", strtotime($article['created_on']));
+              ?>
+              <article class="<?php echo $classeDestaque; ?>">
+              <div class="card__midia card__midia--azul">
+              <time datetime="<?php echo $article['created_on']; ?>"><?php echo $dataArtigo; ?></time>
+              </div>
+              <div class="card__corpo">
+              <span class="card__tag">Notícia</span>
+              <h3><a href="#"><?php echo htmlspecialchars($article['title']); ?></a></h3>
+              <p><?php echo htmlspecialchars($article['abstract']); ?></p>
               <a class="card__link" href="#">Ler notícia completa</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__midia card__midia--sol"><time datetime="2026-09-12">12 set 2026</time></div>
-            <div class="card__corpo">
-              <span class="card__tag">Oficina</span>
-              <h3><a href="#">Oficina de Arduino abre vagas para novos integrantes</a></h3>
-              <p>Aulas práticas e gratuitas para quem quer dar os primeiros passos em eletrônica e programação.</p>
-              <a class="card__link" href="#">Saiba mais</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__midia card__midia--verde"><time datetime="2026-08-30">30 ago 2026</time></div>
-            <div class="card__corpo">
-              <span class="card__tag">Projeto</span>
-              <h3><a href="#">Novo protótipo usa sensores para monitorar a umidade do solo</a></h3>
-              <p>A ideia nasceu da realidade do campo: ajudar a poupar água na irrigação.</p>
-              <a class="card__link" href="#">Saiba mais</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__midia card__midia--azul"><time datetime="2026-08-15">15 ago 2026</time></div>
-            <div class="card__corpo">
-              <span class="card__tag">Evento</span>
-              <h3><a href="#">Feira de ciências recebe visita do MandacaruBOT</a></h3>
-              <p>Demonstração aberta ao público com robôs em ação e conversa com a equipe.</p>
-              <a class="card__link" href="#">Saiba mais</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__midia card__midia--sol"><time datetime="2026-07-28">28 jul 2026</time></div>
-            <div class="card__corpo">
-              <span class="card__tag">Bastidores</span>
-              <h3><a href="#">Como montamos a bancada de testes da equipe</a></h3>
-              <p>Do kit de ferramentas à organização das peças: veja como o laboratório funciona.</p>
-              <a class="card__link" href="#">Saiba mais</a>
-            </div>
-          </article>
+              </div>
+              </article>
+              <?php
+            }
+          } else {
+            echo "<p>Nenhuma notícia publicada no momento.</p>";
+          }
+          ?>
         </div>
       </div>
     </section>
@@ -240,3 +237,7 @@ include "./php/utils/session/is_loged.inc";
 
 </body>
 </html>
+
+<?php
+KSQL::close($connection);
+?>

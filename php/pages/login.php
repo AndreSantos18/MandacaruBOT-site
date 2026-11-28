@@ -29,7 +29,7 @@ if(KSQL::select_from($connection, $table, "email='$email' AND passwd='$password'
 }
 else {
   echo "ERRO ao tentar logar<br/>";
-  echo "<a href='../../html/login.html'>Voltar para a tela de login</a>'";
+  echo "<a href='../../html/login.php'>Voltar para a tela de login</a>'";
 }
 
 KSQL::close($connection);

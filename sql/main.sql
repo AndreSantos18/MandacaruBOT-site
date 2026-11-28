@@ -26,10 +26,10 @@ CREATE TABLE IF NOT EXISTS articles_tb (
   abstract TEXT,
   content LONGTEXT NOT NULL,
   img VARCHAR(255),
-  status ENUM('rascunho', 'publicado', 'arquivado') DEFAULT 'rascunho',
+  -- status ENUM('rascunho', 'publicado', 'arquivado') DEFAULT 'rascunho',
   created_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  published_on DATETIME NULL
+  published_on DATETIME
 
   CONSTRAINT fk_articles_author
     FOREIGN KEY (author_id) REFERENCES users_tb(id)

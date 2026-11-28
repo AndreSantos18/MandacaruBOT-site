@@ -24,7 +24,7 @@ if(isset($_SESSION['userEmail'])) {
     if(KSQL::insert_into($connection, $table, "(title,slug,abstract,content,author_id)", "'$title','$slug','$abstract','$content','$author_id'")) {
         echo "<br/>Inserção feita com sucesso!";
         $num = SessionMan::$cnumb;
-        header("Location:../../index.html?num1=$num");
+        header("Location:../../index.php?num1=$num");
     }
     else {
         echo "<br/>Falha o realizar inserção no banco de dados";

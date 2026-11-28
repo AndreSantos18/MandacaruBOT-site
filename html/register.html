@@ -18,6 +18,7 @@ include "../php/utils/session/is_loged.inc";
   </header>
   <main>
     <form id="register_form" name="f_register" method="post" action="../php/pages/register.php">
+      <input type="hidden" name="form_type" value="register">
 
       <label>Nome de usuário:</label><br />
       <input type="text" name="f_username" size="40" maxlength="50"><br /><br />

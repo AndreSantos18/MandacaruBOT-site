@@ -34,7 +34,8 @@ if(isset($_SESSION['userEmail'])) {
     KSQL::close($connection);
 }
 else {
-    header("Location:../../index.html");
+    $_SESSION['error'] = "Autenticação necessária para publicar notícia/artigo";
+    header("Location:./autentication_fail.php");
     //echo "<script>alert(\"É necessário estar logado para publicar um artigo\")</script>";
 }
 

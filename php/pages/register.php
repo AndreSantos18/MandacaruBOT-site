@@ -36,7 +36,8 @@ if(isset($_SESSION['userEmail'])) {
 }
 else {
     //$_SESSION['alert'] = "<script>alert(\"É necessário estar logado para registrar um usuário ou membro\")</script>";
-    header("Location:../../index.html");
+    $_SESSION['error'] = "Autenticação necessária para registrar usuário";
+    header("Location:./autentication_fail.php");
 }
 
 ?>

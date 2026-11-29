@@ -1,6 +1,6 @@
 <?php
 include "./php/utils/session/session_man.inc";
-//include "./php/utils/session/is_loged.inc";
+include "./php/utils/article.inc";
 include "./php/utils/ksql.inc";
 
 SessionMan::start();
@@ -148,7 +148,7 @@ $response = KSQL::get_select_from_response($connection, $table, "ORDER BY id DES
               <span class="card__tag">Notícia</span>
               <h3><a href="#"><?php echo htmlspecialchars($article['title']); ?></a></h3>
               <p><?php echo htmlspecialchars($article['abstract']); ?></p>
-              <a class="card__link" href="#">Ler notícia completa</a>
+              <a class="card__link" href="php/pages/article.php?slug=<?= $article['slug'] ?>">Ler notícia completa</a> <!--TODO: VOLTAR AQUI-->
               </div>
               </article>
               <?php

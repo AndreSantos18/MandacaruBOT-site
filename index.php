@@ -1,12 +1,84 @@
 <?php
-declare(strict_types=1);
-require_once __DIR__ . '/includes/layout.php';
-require_once __DIR__ . '/includes/artigos.php';
+include "./php/utils/session/session_man.inc";
+//include "./php/utils/session/is_loged.inc";
+include "./php/utils/ksql.inc";
 
-$artigos = listar_publicados(5);
+SessionMan::start();
 
-cabecalho('Robótica educacional do sertão');
+$database = "mandacaru_bot_website_db";
+$table = "articles_tb";
+$connection = KSQL::connect("localhost", "root", "", $database);
+
+$response = KSQL::get_select_from_response($connection, $table, "ORDER BY id DESC LIMIT 5");
+
 ?>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MandacaruBOT | Robótica educacional do sertão</title>
+  <meta name="description" content="Notícias, competições e redes sociais do MandacaruBOT, projeto de robótica educacional e tecnológica.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- Ícones (sprite): use com <svg class="icone"><use href="#i-nome"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cacto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V4M12 16H6V9M12 13h6V7"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8z"/><path d="M9.8 15.2 15.5 12 9.8 8.8z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5.1 5.1 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5.1 5.1 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></symbol>
+  </svg>
+
+  <a class="pular" href="#noticias">Pular para as notícias</a>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="topo">
+    <div class="topo__barra conteudo">
+      <a class="logo" href="#inicio" aria-label="MandacaruBOT, página inicial">
+        <svg class="icone logo__icone"><use href="#i-cacto"/></svg>
+        <span>Mandacaru<b>BOT</b></span>
+      </a>
+
+      <div class="sociais sociais--topo">
+        <a href="https://instagram.com/" aria-label="Instagram do MandacaruBOT"><svg class="icone"><use href="#i-instagram"/></svg></a>
+        <a href="https://youtube.com/" aria-label="YouTube do MandacaruBOT"><svg class="icone"><use href="#i-youtube"/></svg></a>
+        <a href="https://github.com" aria-label="GitHub do MandacaruBOT"><svg class="icone"><use href="#i-github"/></svg></a>
+         <a href="./html/login.html" aria-label="login">Login></a>
+         <?php
+         if(SessionMan::exists()) {
+           echo "<a href='./html/register.html' aria-label='register'>Registrar</a>";
+           echo "<a href='./html/publish.html' aria-label='register'>Publicar</a>";
+           echo "<a href='./php/pages/logout.php' aria-label='logout'>Logout</a>";
+          }
+          else {
+            echo "<a href='./html/self_register.html' aria-label='self_register'>Registrar-se</a>";
+          }
+         ?>
+      </div>
+
+      <input type="checkbox" id="menu" class="menu__chave" aria-label="Abrir menu">
+      <label for="menu" class="menu__botao" aria-hidden="true"><span></span></label>
+
+      <nav class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#noticias">Notícias</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
       <div class="hero__grade conteudo">
@@ -16,7 +88,6 @@ cabecalho('Robótica educacional do sertão');
           <div class="hero__acoes">
             <a class="botao botao--sol" href="#noticias">Ver últimas notícias</a>
             <a class="botao botao--contorno" href="#conecte">Siga a equipe</a>
-            <a class="botao botao--verde" href="#patrocinadores">Seja patrocinador</a>
           </div>
         </div>
 
@@ -58,41 +129,34 @@ cabecalho('Robótica educacional do sertão');
         </header>
 
         <div class="grade-noticias">
-<?php if ($artigos): ?>
-<?php foreach ($artigos as $i => $a): ?>
-          <?= card_noticia($a, $i === 0) ?>
-<?php endforeach; ?>
-<?php else: ?>
-          <p>Nenhuma notícia publicada no momento.</p>
-<?php endif; ?>
-        </div>
-        <p class="botoes" style="margin-top:2rem"><a class="botao botao--contorno" href="<?= e(url('noticias.php')) ?>">Ver todas as notícias</a></p>
-      </div>
-    </section>
+          <!-- Para usar foto: troque o conteúdo de .card__midia por <img src="img/foto.jpg" alt="..."> -->
+          <?php
+          if ($response && mysqli_num_rows($response) > 0) {
+            $first = true; // Para aplicar o estilo de destaque no primeiro card, se desejar
+            while ($article = mysqli_fetch_assoc($response)) {
+              $classeDestaque = $first ? "card card--destaque" : "card";
+              $first = false;
 
-    <!-- ============ PATROCINADORES ============ -->
-    <section class="secao patrocinio" id="patrocinadores">
-      <div class="conteudo">
-        <header class="secao__cab">
-          <h2>Patrocinadores</h2>
-          <p>Quem apoia o MandacaruBOT ajuda a levar robótica para a sala de aula e para as competições.</p>
-        </header>
-
-        <!-- Para colocar um patrocinador: troque o conteúdo de um <li class="slot"> por
-             <a href="https://site-da-empresa"><img src="img/patrocinadores/logo.png" alt="Nome da empresa"></a> -->
-        <ul class="slots" aria-label="Patrocinadores atuais">
-          <li class="slot">Seu logo aqui</li>
-          <li class="slot">Seu logo aqui</li>
-          <li class="slot">Seu logo aqui</li>
-          <li class="slot">Seu logo aqui</li>
-        </ul>
-
-        <div class="patrocinio__chamada caixa">
-          <h3>Quer apoiar o projeto?</h3>
-          <p>Empresas, instituições e pessoas podem contribuir com recursos, materiais ou parcerias. Fale com a equipe e conheça as formas de apoio.</p>
-          <p class="botoes">
-            <a class="botao botao--sol" href="mailto:contatomandacarubot@gmail.com?subject=Quero%20patrocinar%20o%20MandacaruBOT">Quero ser patrocinador</a>
-          </p>
+              // Formata a data (opcional)
+              $dataArtigo = date("d M Y", strtotime($article['created_on']));
+              ?>
+              <article class="<?php echo $classeDestaque; ?>">
+              <div class="card__midia card__midia--azul">
+              <time datetime="<?php echo $article['created_on']; ?>"><?php echo $dataArtigo; ?></time>
+              </div>
+              <div class="card__corpo">
+              <span class="card__tag">Notícia</span>
+              <h3><a href="#"><?php echo htmlspecialchars($article['title']); ?></a></h3>
+              <p><?php echo htmlspecialchars($article['abstract']); ?></p>
+              <a class="card__link" href="#">Ler notícia completa</a>
+              </div>
+              </article>
+              <?php
+            }
+          } else {
+            echo "<p>Nenhuma notícia publicada no momento.</p>";
+          }
+          ?>
         </div>
       </div>
     </section>
@@ -101,7 +165,7 @@ cabecalho('Robótica educacional do sertão');
     <section class="secao conecte" id="conecte">
       <div class="conteudo">
         <header class="secao__cab">
-          <h2>Conecte-se com o MandacaruBOT</h2>
+          <h2>Conecte-se com o Mandacaru</h2>
           <p>Acompanhe a equipe onde o projeto acontece todo dia.</p>
         </header>
 
@@ -133,4 +197,47 @@ cabecalho('Robótica educacional do sertão');
         </div>
       </div>
     </section>
-<?php rodape(); ?>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape" id="contato">
+    <div class="serra serra--escuro" aria-hidden="true"></div>
+    <div class="conteudo rodape__grade">
+      <div>
+        <a class="logo" href="#inicio">
+          <svg class="icone logo__icone"><use href="#i-cacto"/></svg>
+          <span>Mandacaru<b>BOT</b></span>
+        </a>
+        <p class="rodape__texto">Robótica educacional e tecnológica com raiz no Nordeste.</p>
+      </div>
+
+      <nav aria-label="Links rápidos">
+        <h2 class="rodape__titulo">Links rápidos</h2>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#noticias">Notícias</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="rodape__titulo">Contato</h2>
+        <p class="rodape__texto"><a href="mailto:contato@mandacarubot.com.br">contato@mandacarubot.com.br</a></p>
+        <div class="sociais">
+          <a href="https://instagram.com/" aria-label="Instagram"><svg class="icone"><use href="#i-instagram"/></svg></a>
+          <a href="https://youtube.com/" aria-label="YouTube"><svg class="icone"><use href="#i-youtube"/></svg></a>
+          <a href="https://github.com/" aria-label="GitHub"><svg class="icone"><use href="#i-github"/></svg></a>
+          <a href="https://linkedin.com/" aria-label="LinkedIn"><svg class="icone"><use href="#i-linkedin"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="rodape__creditos conteudo">© 2026 MandacaruBOT. Feito pela equipe com carinho e solda.</p>
+  </footer>
+
+</body>
+</html>
+
+<?php
+KSQL::close($connection);
+?>

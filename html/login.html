@@ -1,0 +1,31 @@
+<?php
+include "../php/login.php";
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <title>Login - Mandacaru Bot</title>
+  <link rel="stylesheet" type="css" href="../css/style.css">
+  <link rel="stylesheet" type="css" href="../css/login_form.css">
+</head>
+
+<body>
+  <header>
+  </header>
+  <main>
+    <form id="login_form" name="f_login" method="post" action="../php/pages/login.php">
+      <label>Email:</label><br />
+      <input type="text" name="f_email" size="40" maxlength="50"><br /><br />
+
+      <label>Senha:</label><br />
+      <input type="password" name="f_password" size="40" maxlength="50"><br /><br />
+
+      <input type="submit" name="f_btn_login" value="Logar" />
+    </form>
+  </main>
+  <footer></footer>
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+/* =========================================================
+   MandacaruBOT | auth.css
+   Telas de login, cadastro e publicação.
+   Use DEPOIS do style.css (reaproveita as cores, fontes,
+   .logo, .botao e .icone definidos lá).
+   ========================================================= */
+
+.login { min-height: 100vh; display: grid; }
+
+/* Lado ilustrado (só aparece em telas grandes) */
+.login__lado { display: none; background: var(--azul) var(--pcb); padding: 3rem; align-content: center; gap: 1rem; }
+.login__lado h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 800; }
+.login__lado p { max-width: 36ch; font-weight: 500; }
+.login__arte { width: min(100%, 20rem); height: auto; margin-top: 1rem; }
+
+/* Painel do formulário */
+.login__painel { display: grid; place-items: center; padding: 2rem 1rem; background: var(--ceu); }
+.login__caixa { width: min(100%, 26rem); background: var(--branco); border: 3px solid var(--noite); border-radius: var(--raio); box-shadow: 6px 6px 0 var(--noite); padding: 2rem 1.5rem; }
+.login__caixa--larga { width: min(100%, 40rem); }
+.login__caixa .logo { display: flex; justify-content: center; margin-right: 0; margin-bottom: 1.5rem; color: var(--noite); }
+.login__caixa .logo b { color: var(--verde); }
+.login__logo { height: 4.5rem; width: auto; }
+.login__caixa h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 1.2rem; }
+
+/* Campos */
+.login__form { display: grid; gap: 1.1rem; }
+.campo { display: grid; gap: .35rem; }
+.campo label { font-weight: 600; font-size: .95rem; }
+.campo input[type="text"], .campo input[type="password"], .campo input[type="number"], .campo textarea {
+  width: 100%; padding: .8rem .9rem; font: inherit; color: var(--noite);
+  background: var(--branco); border: 2px solid var(--noite); border-radius: 10px;
+}
+.campo textarea { resize: vertical; min-height: 7rem; }
+.campo input:focus-visible, .campo textarea:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+
+.campo__senha { position: relative; }
+.campo__senha input { padding-right: 5.5rem; }
+.campo__senha button {
+  position: absolute; right: .4rem; top: 50%; transform: translateY(-50%);
+  background: var(--ceu); border: 0; border-radius: 6px; padding: .35rem .7rem;
+  font: inherit; font-size: .85rem; font-weight: 600; color: var(--noite); cursor: pointer;
+}
+.campo__senha button:hover { background: var(--sol); }
+
+.login__enviar { width: 100%; cursor: pointer; font-family: var(--fonte-titulo); }
+.login__alt, .login__voltar { text-align: center; font-size: .95rem; }
+.login__alt { margin-top: 1.2rem; }
+.login__voltar { display: block; width: fit-content; margin: 1rem auto 0; }
+.login__alt a, .login__voltar { font-weight: 600; text-decoration-color: var(--sol); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+/* Mensagem de erro (para usar quando o PHP devolver um aviso) */
+.login__aviso { background: #FDE8E8; border: 2px solid #B3261E; color: #7A1812; border-radius: 10px; padding: .7rem .9rem; font-size: .9rem; font-weight: 500; }
+
+/* Página sem lado ilustrado (publicar) */
+.login--unico .login__painel { min-height: 100vh; }
+
+@media (min-width: 900px) {
+  .login { grid-template-columns: 1fr 1fr; }
+  .login__lado { display: grid; }
+  .login--unico { grid-template-columns: 1fr; }
+}

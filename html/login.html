@@ -6,26 +6,81 @@ include "../php/login.php";
 
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Login - Mandacaru Bot</title>
-  <link rel="stylesheet" type="css" href="../css/style.css">
-  <link rel="stylesheet" type="css" href="../css/login_form.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
 </head>
 
 <body>
-  <header>
-  </header>
-  <main>
-    <form id="login_form" name="f_login" method="post" action="../php/pages/login.php">
-      <label>Email:</label><br />
-      <input type="text" name="f_email" size="40" maxlength="50"><br /><br />
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cacto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V4M12 16H6V9M12 13h6V7"/></symbol>
+  </svg>
 
-      <label>Senha:</label><br />
-      <input type="password" name="f_password" size="40" maxlength="50"><br /><br />
+  <main class="login">
 
-      <input type="submit" name="f_btn_login" value="Logar" />
-    </form>
+    <aside class="login__lado">
+      <h1>Entre no MandacaruBOT</h1>
+      <p>Acesse sua conta para acompanhar e publicar as novidades do projeto.</p>
+      <svg class="login__arte" viewBox="0 0 400 460" aria-hidden="true">
+        <defs>
+          <pattern id="zig" width="30" height="16" patternUnits="userSpaceOnUse"><path d="M0 16 15 2 30 16" fill="none" stroke="#0C2340" stroke-width="4"/></pattern>
+        </defs>
+        <circle cx="200" cy="200" r="104" fill="#FFBA35"/>
+        <circle cx="200" cy="200" r="138" fill="none" stroke="#0C2340" stroke-width="20" stroke-dasharray="5 15"/>
+        <g fill="none" stroke="#0C2340" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M200 120V400"/><path d="M200 300H125V225"/><path d="M200 260H275V180"/>
+        </g>
+        <g stroke="#fff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"><path d="M200 140V390M125 285V240M275 245V195"/></g>
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M125 210V170l-35-35H40M275 165v-30l30-30h55M200 105V60l40-40"/></g>
+        <g stroke="#0C2340" stroke-width="3">
+          <circle class="pad" cx="40" cy="135" r="9" fill="#31b804"/>
+          <circle class="pad" cx="360" cy="105" r="9" fill="#FFBA35"/>
+          <circle class="pad" cx="240" cy="20" r="9" fill="#31b804"/>
+        </g>
+        <rect x="20" y="414" width="360" height="16" fill="url(#zig)"/>
+      </svg>
+    </aside>
+
+    <section class="login__painel" aria-labelledby="titulo-form">
+      <div class="login__caixa">
+        <!-- Para usar a sua logo: troque o conteúdo deste link por
+             <img class="login__logo" src="../img/LogoTipo.png" alt="MandacaruBOT, voltar ao site"> -->
+        <a class="logo" href="../index.php" aria-label="MandacaruBOT, voltar ao site">
+          <svg class="icone logo__icone"><use href="#i-cacto"/></svg>
+          <span>Mandacaru<b>BOT</b></span>
+        </a>
+
+        <h2 id="titulo-form">Entrar</h2>
+
+        <form id="login_form" class="login__form" name="f_login" method="post" action="../php/pages/login.php">
+          <div class="campo">
+            <label for="f_email">Email</label>
+            <input type="text" id="f_email" name="f_email" maxlength="50" autocomplete="username">
+          </div>
+
+          <div class="campo">
+            <label for="f_password">Senha</label>
+            <div class="campo__senha">
+              <input type="password" id="f_password" name="f_password" maxlength="50" autocomplete="current-password">
+              <button type="button" data-ver-senha="f_password" aria-pressed="false">Mostrar</button>
+            </div>
+          </div>
+
+          <input class="botao botao--sol login__enviar" type="submit" name="f_btn_login" value="Logar">
+        </form>
+
+        <p class="login__alt">Ainda não tem conta? <a href="self_register.html">Registrar-se</a></p>
+
+        <a class="login__voltar" href="../index.php">Voltar para o site</a>
+      </div>
+    </section>
   </main>
-  <footer></footer>
+
+  <script src="../js/auth.js"></script>
 </body>
 
 </html>

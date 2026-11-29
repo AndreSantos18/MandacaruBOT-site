@@ -6,34 +6,58 @@ session_start();
 
 <head>
   <meta charset="utf-8">
-  <title>Login - Mandacaru Bot</title>
-  <link rel="stylesheet" type="css" href="../css/style.css">
-  <link rel="stylesheet" type="css" href="../css/login_form.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicar - Mandacaru Bot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
 </head>
 
 <body>
-  <header>
-  </header>
-  <main>
-    <form id="publish_article" name="f_publishment" method="post" action="../php/pages/publish.php">
-      <label>Título:</label><br />
-      <input type="text" name="f_title" size="40" maxlength="255"><br /><br />
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cacto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V4M12 16H6V9M12 13h6V7"/></symbol>
+  </svg>
 
-      <!-- <label>Imagem:</label><br />
-      <input type="text" name="f_abstract" size="40" maxlength="255"><br /><br /> -->
+  <main class="login login--unico">
 
-      <label>Resumo:</label><br />
-      <textarea id="abstract" name="f_abstract" rows="5" cols="40" maxlength="255"
-        placeholder="Digite o resumo do artigo (máximo de 255 caracteres)"></textarea><br /><br />
+    <section class="login__painel" aria-labelledby="titulo-form">
+      <div class="login__caixa login__caixa--larga">
+        <!-- Para usar a sua logo: troque o conteúdo deste link por
+             <img class="login__logo" src="../img/LogoTipo.png" alt="MandacaruBOT, voltar ao site"> -->
+        <a class="logo" href="../index.php" aria-label="MandacaruBOT, voltar ao site">
+          <svg class="icone logo__icone"><use href="#i-cacto"/></svg>
+          <span>Mandacaru<b>BOT</b></span>
+        </a>
 
-      <label>Texto:</label><br />
-      <textarea id="content" name="f_content" rows="5" cols="40"
-        placeholder="Digite o artigo aqui..."></textarea><br /><br />
+        <h2 id="titulo-form">Publicar notícia</h2>
 
-      <input type="submit" name="f_btn_publish" value="Publicar" />
-    </form>
+        <form id="publish_article" class="login__form" name="f_publishment" method="post" action="../php/pages/publish.php">
+          <div class="campo">
+            <label for="f_title">Título</label>
+            <input type="text" id="f_title" name="f_title" maxlength="255">
+          </div>
+
+          <div class="campo">
+            <label for="abstract">Resumo</label>
+            <textarea id="abstract" name="f_abstract" rows="4" maxlength="255"
+              placeholder="Digite o resumo do artigo (máximo de 255 caracteres)"></textarea>
+          </div>
+
+          <div class="campo">
+            <label for="content">Texto</label>
+            <textarea id="content" name="f_content" rows="10"
+              placeholder="Digite o artigo aqui..."></textarea>
+          </div>
+
+          <input class="botao botao--sol login__enviar" type="submit" name="f_btn_publish" value="Publicar">
+        </form>
+
+        <a class="login__voltar" href="../index.php">Voltar para o site</a>
+      </div>
+    </section>
   </main>
-  <footer></footer>
 </body>
 
 </html>

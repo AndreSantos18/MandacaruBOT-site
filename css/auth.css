@@ -59,3 +59,17 @@
   .login__lado { display: grid; }
   .login--unico { grid-template-columns: 1fr; }
 }
+
+/* Publicar: imagem de capa e escolha de cor do cartão */
+.campo input[type="file"] { font: inherit; padding: .5rem 0; }
+.campo__cores { border: 0; padding: 0; margin: 0 0 .8rem; display: flex; flex-wrap: wrap; gap: .6rem .9rem; }
+.campo__cores legend { font-weight: 600; font-size: .95rem; margin-bottom: .35rem; padding: 0; }
+.cor { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; font-size: .95rem; }
+.cor input { position: absolute; opacity: 0; }
+.cor__amostra { width: 1.6rem; height: 1.6rem; border-radius: 6px; border: 2px solid var(--noite); }
+.cor__amostra--azul { background: var(--azul); }
+.cor__amostra--sol { background: var(--sol); }
+.cor__amostra--verde { background: var(--verde); }
+.cor__amostra--noite { background: var(--noite); }
+.cor input:checked + .cor__amostra { outline: 3px solid var(--sol); outline-offset: 2px; box-shadow: 0 0 0 5px var(--noite); }
+.cor input:focus-visible + .cor__amostra { outline: 3px solid var(--sol); outline-offset: 2px; }

@@ -24,6 +24,8 @@ $response = KSQL::get_select_from_response($connection, $table, "ORDER BY id DES
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="icon" type="image/png" href="./img/favicon.png">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
 </head>
 <body>
 
@@ -42,8 +44,7 @@ $response = KSQL::get_select_from_response($connection, $table, "ORDER BY id DES
   <header class="topo">
     <div class="topo__barra conteudo">
       <a class="logo" href="#inicio" aria-label="MandacaruBOT, página inicial">
-        <svg class="icone logo__icone"><use href="#i-cacto"/></svg>
-        <span>Mandacaru<b>BOT</b></span>
+        <img class="logo_mandacaru" src="./img/LogoTipoWhite.png" alt="MandacaruBOT">
       </a>
 
       <div class="sociais sociais--topo">
@@ -141,7 +142,9 @@ $response = KSQL::get_select_from_response($connection, $table, "ORDER BY id DES
               $dataArtigo = date("d M Y", strtotime($article['created_on']));
               ?>
               <article class="<?php echo $classeDestaque; ?>">
-              <div class="card__midia card__midia--azul">
+              <?php $cor = in_array($article['cor'] ?? '', ['azul', 'sol', 'verde', 'noite'], true) ? $article['cor'] : 'azul'; ?>
+              <div class="card__midia card__midia--<?= $cor ?>">
+              <?php if (!empty($article['img'])) { ?><img src="<?= htmlspecialchars($article['img']) ?>" alt=""><?php } ?>
               <time datetime="<?php echo $article['created_on']; ?>"><?php echo $dataArtigo; ?></time>
               </div>
               <div class="card__corpo">
@@ -205,8 +208,7 @@ $response = KSQL::get_select_from_response($connection, $table, "ORDER BY id DES
     <div class="conteudo rodape__grade">
       <div>
         <a class="logo" href="#inicio">
-          <svg class="icone logo__icone"><use href="#i-cacto"/></svg>
-          <span>Mandacaru<b>BOT</b></span>
+          <img class="logo_horizontal" src="./img/LogoTipoHorizontal.png" alt="MandacaruBOT">
         </a>
         <p class="rodape__texto">Robótica educacional e tecnológica com raiz no Nordeste.</p>
       </div>

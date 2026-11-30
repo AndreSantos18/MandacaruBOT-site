@@ -1,0 +1,4 @@
+# Imagens enviadas pelo formulário de publicar
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess

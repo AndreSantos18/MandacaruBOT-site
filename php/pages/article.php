@@ -34,10 +34,32 @@ $content = $article['content'];
 <meta charset="UTF-8">
 <title><?= htmlspecialchars($title) ?></title>
 <base href="http://localhost:8000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body>
-<h1><?= htmlspecialchars($title) ?></h1>
-<p><?= nl2br(htmlspecialchars($content)) ?></p>
-<a href="../../index.php">Voltar para o início</a>
+<header class="topo">
+  <div class="topo__barra conteudo">
+    <a class="logo" href="../../index.php" aria-label="MandacaruBOT, página inicial">
+      <img class="logo_mandacaru" src="img/LogoTipoWhite.png" alt="MandacaruBOT">
+    </a>
+  </div>
+</header>
+<main class="artigo conteudo">
+  <article class="artigo__papel">
+    <?php $capa_cor = in_array($article['cor'] ?? '', ['azul', 'sol', 'verde', 'noite'], true) ? $article['cor'] : 'azul'; ?>
+    <?php if (!empty($article['img'])) { ?><img class="artigo__capa" src="<?= htmlspecialchars($article['img']) ?>" alt=""><?php } else { ?><div class="artigo__faixa artigo__faixa--<?= $capa_cor ?>"></div><?php } ?>
+    <div class="artigo__corpo">
+      <span class="artigo__tag">Notícia</span>
+      <h1><?= htmlspecialchars($title) ?></h1>
+      <p class="artigo__texto"><?= nl2br(htmlspecialchars($content)) ?></p>
+      <p class="artigo__voltar"><a class="botao botao--sol" href="../../index.php">Voltar para o início</a></p>
+    </div>
+  </article>
+</main>
 </body>
 </html>

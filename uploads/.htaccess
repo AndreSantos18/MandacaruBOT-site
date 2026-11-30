@@ -1,0 +1,4 @@
+# Imagens enviadas: nunca executar PHP aqui
+<FilesMatch "\.(php|phtml|inc)$">
+  Require all denied
+</FilesMatch>

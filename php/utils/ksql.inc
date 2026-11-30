@@ -1,5 +1,5 @@
 <?php
-class KSQL {
+abstract class KSQL {
   public static function connect($host, $user, $passwd, $database) {
     $connection = mysqli_connect($host, $user, $passwd, $database);
     return $connection;

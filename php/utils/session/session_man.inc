@@ -1,5 +1,5 @@
 <?php
-class SessionMan {
+abstract class SessionMan {
   public static $cname;
   public static $cnumb;
 

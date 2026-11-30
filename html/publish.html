@@ -13,6 +13,8 @@ session_start();
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/auth.css">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 </head>
 
 <body>
@@ -27,13 +29,12 @@ session_start();
         <!-- Para usar a sua logo: troque o conteúdo deste link por
              <img class="login__logo" src="../img/LogoTipo.png" alt="MandacaruBOT, voltar ao site"> -->
         <a class="logo" href="../index.php" aria-label="MandacaruBOT, voltar ao site">
-          <svg class="icone logo__icone"><use href="#i-cacto"/></svg>
-          <span>Mandacaru<b>BOT</b></span>
+          <img class="login__logo" src="../img/LogoTipo.png" alt="MandacaruBOT">
         </a>
 
         <h2 id="titulo-form">Publicar notícia</h2>
 
-        <form id="publish_article" class="login__form" name="f_publishment" method="post" action="../php/pages/publish.php">
+        <form id="publish_article" class="login__form" name="f_publishment" method="post" action="../php/pages/publish.php" enctype="multipart/form-data">
           <div class="campo">
             <label for="f_title">Título</label>
             <input type="text" id="f_title" name="f_title" maxlength="255">
@@ -50,6 +51,19 @@ session_start();
             <textarea id="content" name="f_content" rows="10"
               placeholder="Digite o artigo aqui..."></textarea>
           </div>
+
+          <div class="campo">
+            <label for="f_img">Imagem de capa (opcional)</label>
+            <input type="file" id="f_img" name="f_img" accept="image/jpeg,image/png,image/webp,image/gif">
+          </div>
+
+          <fieldset class="campo campo__cores">
+            <legend>Cor do fundo do cartão (usada quando não há imagem)</legend>
+            <label class="cor"><input type="radio" name="f_cor" value="azul" checked><span class="cor__amostra cor__amostra--azul"></span>Azul</label>
+            <label class="cor"><input type="radio" name="f_cor" value="sol"><span class="cor__amostra cor__amostra--sol"></span>Amarelo</label>
+            <label class="cor"><input type="radio" name="f_cor" value="verde"><span class="cor__amostra cor__amostra--verde"></span>Verde</label>
+            <label class="cor"><input type="radio" name="f_cor" value="noite"><span class="cor__amostra cor__amostra--noite"></span>Azul-escuro</label>
+          </fieldset>
 
           <input class="botao botao--sol login__enviar" type="submit" name="f_btn_publish" value="Publicar">
         </form>

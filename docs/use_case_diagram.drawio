@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Página-1" id="PJJtyCGybz4EYDlSPduG">
-    <mxGraphModel dx="1564" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1075" dy="715" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -111,7 +111,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="L6M0YKDF6MSuuZeleR5v-47" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;shadow=1;" value="Administrador" vertex="1">
-          <mxGeometry height="120" width="60" x="100" y="630" as="geometry" />
+          <mxGeometry height="120" width="60" x="40" y="660" as="geometry" />
         </mxCell>
         <mxCell id="L6M0YKDF6MSuuZeleR5v-53" edge="1" parent="1" source="L6M0YKDF6MSuuZeleR5v-49" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=1;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;shadow=1;" target="L6M0YKDF6MSuuZeleR5v-21">
           <mxGeometry relative="1" as="geometry" />
@@ -134,21 +134,6 @@
         </mxCell>
         <mxCell id="L6M0YKDF6MSuuZeleR5v-59" parent="1" style="ellipse;whiteSpace=wrap;html=1;shadow=1;" value="Retornar Dados&amp;nbsp; &amp;nbsp;da Tabela de Usuários" vertex="1">
           <mxGeometry height="67.76" width="110" x="550" y="497.24" as="geometry" />
-        </mxCell>
-        <mxCell id="L6M0YKDF6MSuuZeleR5v-63" edge="1" parent="1" source="L6M0YKDF6MSuuZeleR5v-62" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=block;endFill=0;curved=1;shadow=1;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="50" y="660" />
-              <mxPoint x="70" y="660" />
-            </Array>
-            <mxPoint x="70" y="610" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="L6M0YKDF6MSuuZeleR5v-64" edge="1" parent="1" source="L6M0YKDF6MSuuZeleR5v-62" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=none;endFill=0;shadow=1;" target="L6M0YKDF6MSuuZeleR5v-11">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="L6M0YKDF6MSuuZeleR5v-62" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;shadow=1;" value="Membro" vertex="1">
-          <mxGeometry height="120" width="60" x="20" y="770" as="geometry" />
         </mxCell>
         <mxCell id="bwXAl00MDCtLLZroieRB-8" edge="1" parent="1" source="bwXAl00MDCtLLZroieRB-2" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;shadow=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;" target="bwXAl00MDCtLLZroieRB-6">
           <mxGeometry relative="1" as="geometry" />

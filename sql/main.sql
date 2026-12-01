@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS articles_tb (
   abstract TEXT,
   content LONGTEXT NOT NULL,
   img VARCHAR(255),
+  cor VARCHAR(10) NOT NULL DEFAULT 'azul',
   -- status ENUM('rascunho', 'publicado', 'arquivado') DEFAULT 'rascunho',
   created_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

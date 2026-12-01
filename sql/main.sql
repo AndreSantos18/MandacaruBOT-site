@@ -30,15 +30,14 @@ CREATE TABLE IF NOT EXISTS articles_tb (
   -- status ENUM('rascunho', 'publicado', 'arquivado') DEFAULT 'rascunho',
   created_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  published_on DATETIME
+  published_on DATETIME,
 
   CONSTRAINT fk_articles_author
-    FOREIGN KEY (author_id) REFERENCES users_tb(id)
+    FOREIGN KEY(author_id) REFERENCES users_tb(id)
     ON DELETE RESTRICT
 );
 
-INSERT INTO roles_tb (name) VALUES('su');
-INSERT INTO roles_tb (name) VALUES('member');
+INSERT INTO roles_tb (name) VALUES('admin');
 INSERT INTO roles_tb (name) VALUES('user');
 
 INSERT INTO users_tb (name,role_id,email,passwd) VALUES('admin',1,'admin@email.com','admin');

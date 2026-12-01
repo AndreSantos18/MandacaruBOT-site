@@ -23,7 +23,7 @@ if($form_type == "register") {
     $page_return = "register.html";
 }
 else {
-    $role_id = 4; //usuário comum
+    $role_id = 2; //usuário comum
     $page_return = "self_register.html";
 }
 

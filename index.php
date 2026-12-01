@@ -51,7 +51,7 @@ $response = KSQL::get_select_from_response($connection, $table, "ORDER BY id DES
         <a href="https://instagram.com/" aria-label="Instagram do MandacaruBOT"><svg class="icone"><use href="#i-instagram"/></svg></a>
         <a href="https://youtube.com/" aria-label="YouTube do MandacaruBOT"><svg class="icone"><use href="#i-youtube"/></svg></a>
         <a href="https://github.com" aria-label="GitHub do MandacaruBOT"><svg class="icone"><use href="#i-github"/></svg></a>
-         <a href="./html/login.html" aria-label="login">Login></a>
+         <a href="./html/login.html" aria-label="login">Login</a>
          <?php
          if(SessionMan::exists()) {
            echo "<a href='./html/register.html' aria-label='register'>Registrar</a>";

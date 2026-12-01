@@ -68,8 +68,11 @@ include "../php/utils/session/is_loged.inc";
           </div>
 
           <div class="campo">
-            <label for="f_role_id">Número da categoria (2 - admin, 3 - member, 4 - user)</label>
-            <input type="number" id="f_role_id" name="f_role_id" min="1" max="4">
+            <label for="f_role_id">Papel de usuário</label>
+            <select id="f_role_id" name="f_role_id">
+              <option value="1">Administrador</option>
+              <option value="2">Usuário</option>
+            </select>
           </div>
 
           <div class="campo">

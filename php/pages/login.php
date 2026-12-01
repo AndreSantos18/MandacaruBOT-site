@@ -23,6 +23,13 @@ $password = $_POST["f_password"];
 
 if(KSQL::select_from($connection, $table, "email='$email' AND passwd='$password'") == true) {
   /* echo "Logado com sucesso como $username"; */
+  if(KSQL::select_from($connection, $table, "email='$email' AND passwd='$password' AND role_id=1")) {
+    $_SESSION['profile_role'] = "adm";
+  }
+  else {
+    $_SESSION['profile_role'] = "usr";
+  }
+
   SessionMan::create_session("numLogin", $email, 100000, 900000);
   $num = SessionMan::$cnumb;
   header("Location:../../index.html?num1=$num");

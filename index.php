@@ -1,4 +1,4 @@
-<?php
+  <?php
 include "./php/utils/session/session_man.inc";
 include "./php/utils/article.inc";
 include "./php/utils/ksql.inc";
@@ -54,7 +54,7 @@ $response = KSQL::get_select_from_response($connection, $table, "ORDER BY id DES
          <?php
          if(SessionMan::exists()) {
            if($_SESSION['profile_role'] == "adm") {
-            echo "<a href='./html/register.html' aria-label='register'>Registrar</a>";
+            echo "<a href='./html/admin_area.html' aria-label='admin_area'>Área de Administração</a>";
            }
            echo "<a href='./html/publish.html' aria-label='register'>Publicar</a>";
            echo "<a href='./php/pages/logout.php' aria-label='logout'>Logout</a>";

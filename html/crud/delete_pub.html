@@ -24,7 +24,15 @@
 
         <p class="login__aviso">Esta ação não pode ser desfeita.</p>
 
-        <button class="botao botao--perigo login__enviar">Apagar notícia</button>
+        <form id="search_form" class="login__form" name="f_search" method="post" action="../../php/pages/delete.php">
+          <input type="hidden" name="form_type" value="pub">
+          <div class="campo">
+            <label for="f_search">Título</label>
+            <input type="text" id="f_search" name="f_search" maxlength="50" autocomplete="username">
+          </div>
+
+          <input class="botao botao--perigo login__enviar" type="submit" name="f_btn_delete" value="Apagar notícia">
+        </form>
 
         <a class="login__voltar" href="../admin_area.html">Voltar para a área de administração</a>
       </div>

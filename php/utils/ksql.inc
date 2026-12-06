@@ -27,6 +27,18 @@ abstract class KSQL {
     }
   }
 
+  public static function delete_from($connection, $table, $value) {
+    $sql = "DELETE FROM $table WHERE id='$value';";
+    $response = mysqli_query($connection, $sql);
+
+    if(KSQL::affected_rows($connection) == 1) {
+      return true;
+    }
+    else {
+      return false;
+    }
+  }
+
   public static function select_from($connection, $table, $comparision) {
     $sql = "SELECT * FROM $table WHERE $comparision";
     $response = mysqli_query($connection, $sql);

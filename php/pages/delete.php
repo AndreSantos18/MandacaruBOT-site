@@ -24,14 +24,17 @@ if($type == "pub") {
 
         if(KSQL::delete_from($connection, $table, $id)) {
             echo "</br>Artigo $title, id=$id, author_id=$author_id, criado em $created_on com resumo </br>$abstract</br> foi deletado com sucesso.";
+            echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
         }
         else {
             echo "</br>Erro ao deletar artigo";
+            echo "</br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
         }
 
     }
     else {
         echo "Notícia não encontrada";
+        echo "</br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
     }
 }
 else if($type == "usr") {
@@ -47,13 +50,16 @@ else if($type == "usr") {
 
         if(KSQL::delete_from($connection, $table, $id)) {
             echo "</br>Usuário $name, id=$id e email=$email, foi deletado com sucesso.";
+            echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
         }
         else {
             echo "</br>Erro ao deletar usuário";
+            echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
         }
     }
     else {
         echo "Usuário não encontrado";
+        echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
     }
 }
 

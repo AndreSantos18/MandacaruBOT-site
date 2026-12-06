@@ -33,13 +33,16 @@ else if($type == "usr") {
 
         if(KSQL::update($connection, $table, "name='$name', role_id=$role, passwd='$passwd'", $id)) {
             echo "Dados alterados com sucesso!</br>";
+            echo "<a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
         }
         else {
             echo "Erro ao alterar dados";
+            echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
         }
     }
     else {
         echo "Usuário não encontrado";
+        echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
     }
 }
 

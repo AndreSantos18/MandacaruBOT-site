@@ -29,9 +29,11 @@ if($type == "pub") {
         echo "</br><b>Resumo:</b> $abstract";
         echo "</br><b>Id do autor:</b> $author_id";
         echo "</br><b>Data de publicação:</b> $created_on";
+        echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
     }
     else {
         echo "Notícia não encontrada";
+        echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
     }
 }
 else if($type == "usr") {
@@ -52,9 +54,11 @@ else if($type == "usr") {
         echo "</br>Papel: $role";
         echo "</br>Email: $email";
         echo "</br>Senha: $password";
+        echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
     }
     else {
         echo "Usuário não encontrado";
+        echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
     }
 }
 

@@ -13,10 +13,30 @@ if($type == "pub") {
     $table = "articles_tb";
     $connection = KSQL::connect("localhost", "root", "", $database);
 
-    if(KSQL::element_exists($connection, $table, "title", $val)) {
+    $slug = $_POST['pub_slug'];
+
+    if(KSQL::element_exists($connection, $table, "slug", $slug)) {
+        $pub_data = KSQL::get_element($connection, $table, "slug", $slug);
+
+        $id = $pub_data['id'];
+        $title = $_POST['f_title'];
+        $abstract = $_POST['f_abstract'];
+        $content = $_POST['f_content'];
+        $img = $_POST['f_img'];
+        $cor = $_POST['f_cor'];
+
+        if(KSQL::update($connection, $table, "title='$title', abstract='$abstract', content='$content', img='$img', cor='$cor'", $id)) {
+            echo "Dados alterados com sucesso!</br>";
+            echo "<a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
+        }
+        else {
+            echo "Erro ao alterar dados";
+            echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
+        }
     }
     else {
         echo "Notícia não encontrada";
+        echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
     }
 }
 else if($type == "usr") {

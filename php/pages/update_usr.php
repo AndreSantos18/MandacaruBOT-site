@@ -20,6 +20,7 @@ if(KSQL::element_exists($connection, $table, "email", $val)) {
 }
 else {
   echo "Usuário não encontrado";
+  echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
   die();
 }
 

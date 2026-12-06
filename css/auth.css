@@ -73,3 +73,38 @@
 .cor__amostra--noite { background: var(--noite); }
 .cor input:checked + .cor__amostra { outline: 3px solid var(--sol); outline-offset: 2px; box-shadow: 0 0 0 5px var(--noite); }
 .cor input:focus-visible + .cor__amostra { outline: 3px solid var(--sol); outline-offset: 2px; }
+
+/* =========================================================
+   Área de administração (html/admin_area.html)
+   Tela dividida em dois retângulos: Usuários e Notícias.
+   ========================================================= */
+.admin { min-height: 100vh; background: var(--ceu); padding: 2rem 1rem 3rem; display: grid; align-content: start; gap: 2rem; }
+.admin__topo { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.admin__topo .logo { margin-right: 0; }
+.admin__topo h1 { font-family: var(--fonte-titulo); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--noite); }
+
+.admin__grade { width: min(100%, 60rem); margin: 0 auto; display: grid; gap: 1.5rem; }
+.admin__caixa { background: var(--branco); border: 3px solid var(--noite); border-radius: var(--raio); box-shadow: 6px 6px 0 var(--noite); padding: 1.5rem; display: grid; align-content: start; gap: 1.2rem; }
+.admin__caixa h2 { font-family: var(--fonte-titulo); font-size: 1.7rem; font-weight: 800; color: var(--noite); padding-bottom: .8rem; border-bottom: 5px solid var(--azul); }
+.admin__caixa--noticias h2 { border-bottom-color: var(--sol); }
+
+.admin__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.admin__lista a {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .85rem 1rem; font-weight: 600; color: var(--noite); text-decoration: none;
+  background: var(--ceu); border: 2px solid var(--noite); border-radius: 10px;
+}
+.admin__lista a::after { content: "→"; font-weight: 800; }
+.admin__caixa--usuarios .admin__lista a:hover { background: var(--azul); }
+.admin__caixa--noticias .admin__lista a:hover { background: var(--sol); }
+.admin__lista a:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+
+@media (min-width: 700px) {
+  .admin__grade { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .admin__caixa { padding: 2rem; }
+}
+
+/* Apagar usuário / notícia: botão de ação perigosa */
+.botao--perigo { background: #B3261E; color: var(--branco); box-shadow: 4px 4px 0 var(--noite); }
+.botao--perigo:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--noite); }
+.login__caixa > .login__aviso { margin-bottom: 1.2rem; }

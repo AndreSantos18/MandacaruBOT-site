@@ -2,28 +2,48 @@
 <html lang="pt-br">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Área de Administração</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
   </head>
   <body>
-    <table>
-      <tr>
-        <th>Usuários</th>
-        <th>Notícias</th>
-      </tr>
-      <tr>
-        <td>
-          <a href="./register.html">Registrar Usuário</a> </br>
-          <a href="./crud/search_user.html">Pesquisar por Usuário</a> </br>
-          <a href="./crud/update_user.html">Alterar Dados de Usuário</a> </br>
-          <a href="./crud/delete_user.html">Apagar Usuário</a> </br>
-        </td>
-        <td>
-          <a href="./publish.html">Publicar Notícia</a> </br>
-          <a href="./crud/search_pub.html">Pesquisar por Notícia</a> </br>
-          <a href="./crud/update_pub.html">Editar Notícia</a> </br>
-          <a href="./crud/delete_pub.html">Apagar Notícia</a> </br>
-        </td>
-      </tr>
-    </table>
+    <main class="admin">
+      <header class="admin__topo">
+        <a class="logo" href="../index.php" aria-label="MandacaruBOT, voltar ao site">
+          <img class="login__logo" src="../img/LogoTipo.png" alt="MandacaruBOT">
+        </a>
+        <h1>Área de Administração</h1>
+      </header>
+
+      <div class="admin__grade">
+        <section class="admin__caixa admin__caixa--usuarios" aria-labelledby="titulo-usuarios">
+          <h2 id="titulo-usuarios">Usuários</h2>
+          <ul class="admin__lista">
+            <li><a href="./register.html">Registrar Usuário</a></li>
+            <li><a href="./crud/search_user.html">Pesquisar por Usuário</a></li>
+            <li><a href="./crud/update_user.html">Alterar Dados de Usuário</a></li>
+            <li><a href="./crud/delete_user.html">Apagar Usuário</a></li>
+          </ul>
+        </section>
+
+        <section class="admin__caixa admin__caixa--noticias" aria-labelledby="titulo-noticias">
+          <h2 id="titulo-noticias">Notícias</h2>
+          <ul class="admin__lista">
+            <li><a href="./publish.html">Publicar Notícia</a></li>
+            <li><a href="./crud/search_pub.html">Pesquisar por Notícia</a></li>
+            <li><a href="./crud/update_pub.html">Editar Notícia</a></li>
+            <li><a href="./crud/delete_pub.html">Apagar Notícia</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <a class="login__voltar" href="../index.php">Voltar ao site</a>
+    </main>
   </body>
 </html>

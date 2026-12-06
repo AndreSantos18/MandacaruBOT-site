@@ -22,10 +22,11 @@
 
         <h2 id="titulo-form">Pesquisar notícia</h2>
 
-        <form id="search_form" class="login__form" name="f_search" method="post"> <!--action="../php/pages/search.php"-->
+        <form id="search_form" class="login__form" name="f_search" method="post" action="../../php/pages/search.php">
+          <input type="hidden" name="form_type" value="pub">
           <div class="campo">
-            <label for="f_email">Título</label>
-            <input type="text" id="f_email" name="f_email" maxlength="50" autocomplete="username">
+            <label for="f_search">Título</label>
+            <input type="text" id="f_search" name="f_search" maxlength="50" autocomplete="username">
           </div>
 
           <input class="botao botao--sol login__enviar" type="submit" name="f_btn_seach" value="Procurar">

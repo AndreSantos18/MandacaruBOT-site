@@ -8,7 +8,8 @@ class User {
   private $email;
   private $passwd;
 
-  public function __construct($name, $username, $role_id, $email, $passwd) {
+  public function __construct( $id, $name, $username, $role_id, $email, $passwd) {
+    $this->id = $id;
     $this->name = $name;
     $this->username = $username;
     $this->role_id = $role_id;

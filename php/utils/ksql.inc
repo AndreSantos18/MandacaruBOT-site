@@ -39,6 +39,27 @@ abstract class KSQL {
     }
   }
 
+  public static function element_exists($connection, $table, $colum, $element) {
+    $sql = "SELECT 1 FROM $table WHERE $colum = '$element' LIMIT 1";
+    $response = mysqli_query($connection, $sql);
+
+    if(KSQL::affected_rows($connection) >= 1) {
+      return true;
+    }
+    else {
+      return false;
+    }
+  }
+
+  public static function get_element($connection, $table, $colum, $comparision) {
+    $sql = "SELECT * FROM $table WHERE $colum = '$comparision'   LIMIT 1";
+    $response = mysqli_query($connection, $sql);
+
+    if($response && $response->num_rows > 0) {
+      return $response->fetch_assoc();
+    }
+  }
+
   public static function get_select_from_response($connection, $table, $args) {
     $sql = "SELECT * FROM $table $args";
     $response = mysqli_query($connection, $sql);

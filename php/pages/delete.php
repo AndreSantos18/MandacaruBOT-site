@@ -63,5 +63,30 @@ else if($type == "usr") {
     }
 }
 
+else if($type == "mem") {
+    $table = "members_tb";
+    $connection = KSQL::connect("localhost", "root", "", $database);
+
+    if(KSQL::element_exists($connection, $table, "email", $val)) {
+        $member_data = KSQL::get_element($connection, $table, "email", $val);
+
+        $id = $member_data['id'];
+        $name = $member_data['name'];
+        $email = $member_data['email'];
+
+        if(KSQL::delete_from($connection, $table, $id)) {
+            echo "</br>Membro $name, id=$id e email=$email, foi deletado com sucesso.";
+            echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
+        }
+        else {
+            echo "</br>Erro ao deletar membro";
+            echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
+        }
+    }
+    else {
+        echo "Membro não encontrado";
+        echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
+    }
+}
 KSQL::close($connection);
 ?>

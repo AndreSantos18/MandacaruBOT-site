@@ -37,6 +37,15 @@ CREATE TABLE IF NOT EXISTS articles_tb (
     ON DELETE RESTRICT
 );
 
+CREATE TABLE IF NOT EXISTS members_tb (
+  id INT UNIQUE PRIMARY KEY AUTO_INCREMENT NOT NULL,
+  name VARCHAR(40) NOT NULL,
+  email VARCHAR(40) UNIQUE NOT NULL,
+  check_in DATE NOT NULL,
+  check_out DATE DEFAULT NULL,
+  active BOOLEAN DEFAULT TRUE
+);
+
 INSERT INTO roles_tb (name) VALUES('admin');
 INSERT INTO roles_tb (name) VALUES('user');
 

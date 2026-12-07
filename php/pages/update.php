@@ -66,5 +66,40 @@ else if($type == "usr") {
     }
 }
 
+else if($type == "mem") {
+    $table = "members_tb";
+    $connection = KSQL::connect("localhost", "root", "", $database);
+
+    if(KSQL::element_exists($connection, $table, "email", $val)) {
+        $member_data = KSQL::get_element($connection, $table, "email", $val);
+
+        $id = $member_data['id'];
+        $name = $_POST['f_name'];
+        $check_in = $_POST['f_check_in'];
+        $check_out = $_POST['f_check_out'];
+        $active = $_POST['f_active'];
+
+        if($check_out == "") {
+            $check_out = "NULL";
+        }
+        else {
+            $check_out = "'$check_out'";
+        }
+
+        if(KSQL::update($connection, $table, "name='$name', check_in='$check_in', check_out=$check_out, active=$active", $id)) {
+            echo "Dados alterados com sucesso!</br>";
+            echo "<a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
+        }
+        else {
+            echo "Erro ao alterar dados";
+            echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
+        }
+    }
+    else {
+        echo "Membro não encontrado";
+        echo "</br></br><a href='../../html/admin_area.html'>Voltar para a área de administração</a>";
+    }
+}
+
 KSQL::close($connection);
 ?>

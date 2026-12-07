@@ -8,7 +8,6 @@ $val = $_POST["f_search"];
 $database = "mandacaru_bot_website_db";
 $table;
 
-
 if($type == "pub") {
     $table = "articles_tb";
     $connection = KSQL::connect("localhost", "root", "", $database);

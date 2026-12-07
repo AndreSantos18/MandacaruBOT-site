@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apagar membro - Mandacaru Bot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/auth.css">
+  <link rel="icon" type="image/png" href="../../img/favicon.png">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+</head>
+<body>
+  <main class="login login--unico">
+    <section class="login__painel" aria-labelledby="titulo-form">
+      <div class="login__caixa">
+        <a class="logo" href="../../index.php" aria-label="MandacaruBOT, voltar ao site">
+          <img class="login__logo" src="../../img/LogoTipo.png" alt="MandacaruBOT">
+        </a>
+
+        <h2 id="titulo-form">Apagar membro</h2>
+
+        <p class="login__aviso">Esta ação não pode ser desfeita. Para manter o histórico de quem já saiu, use "Alterar dados de membro" e informe a data de saída.</p>
+
+        <form id="delete_member_form" class="login__form" name="f_delete_member" method="post" action="../../php/pages/delete.php">
+          <input type="hidden" name="form_type" value="mem">
+          <div class="campo">
+            <label for="f_email">Email do membro</label>
+            <input type="text" id="f_search" name="f_search" maxlength="40" autocomplete="off">
+          </div>
+
+          <input class="botao botao--perigo login__enviar" type="submit" name="f_btn_delete_member" value="Apagar membro">
+        </form>
+
+        <a class="login__voltar" href="../admin_area.html">Voltar para a área de administração</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
